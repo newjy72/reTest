@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>학교 행사 신청 시스템 - 개선 후</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Malgun Gothic', Arial, sans-serif;
+      background: #f5f7fb;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    header {
+      background: #1d4ed8;
+      color: white;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .logout {
+      color: white;
+      background: rgba(255,255,255,.18);
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.5);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #bfdbfe;
+    }
+    .tabs button {
+      border: 0;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      padding: 12px 16px;
+      border-radius: 9px 9px 0 0;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .tabs button.active {
+      background: #1d4ed8;
+      color: white;
+      font-weight: 700;
+    }
+    .page-title {
+      background: white;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #dbeafe;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, .05);
+    }
+    .page-title h2 { margin: 0 0 5px; }
+    .page-title p { margin: 0; color: #4b5563; }
+    .table-container {
+      background: white;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      overflow-x: auto;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, .06);
+    }
+    table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+    }
+    th {
+      background: #f9fafb;
+      color: #374151;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .done { background: #dcfce7; color: #166534; }
+    .wait { background: #fef3c7; color: #92400e; }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      min-width: 82px;
+    }
+    .primary { background: #1d4ed8; color: white; }
+    .secondary { background: #fee2e2; color: #991b1b; }
+    .mobile-cards { display: none; }
+    .event-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, .05);
+    }
+    .event-card h3 { margin: 0 0 8px; }
+    .event-card p { margin: 4px 0; }
+    @media (max-width: 640px) {
+      header h1 { font-size: 18px; }
+      .tabs button { flex: 1 1 40%; padding: 11px 8px; }
+      .table-container { display: none; }
+      .mobile-cards { display: block; }
+      .actions .btn { flex: 1; padding: 12px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>학교 행사 신청 시스템</h1>
+    <a href="#" class="logout">로그아웃</a>
+  </header>
+
+  <main>
+    <nav class="tabs" aria-label="행사 신청 메뉴">
+      <button>공지</button>
+      <button>행사 목록</button>
+      <button class="active">신청 내역</button>
+      <button>만족도 조사</button>
+    </nav>
+
+    <section class="page-title">
+      <h2>현재 화면: 신청 내역</h2>
+      <p>신청 상태를 확인하고 상세 내용을 보거나 신청을 취소할 수 있습니다.</p>
+    </section>
+
+    <section class="table-container" aria-label="행사 신청 내역 표">
+      <table>
+        <thead>
+          <tr>
+            <th>학번</th>
+            <th>이름</th>
+            <th>행사명</th>
+            <th>신청상태</th>
+            <th>집합장소</th>
+            <th>관리</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>10101</td>
+            <td>홍길동</td>
+            <td>진로 체험 프로그램</td>
+            <td><span class="badge done">신청완료</span></td>
+            <td>본관 1층 로비</td>
+            <td class="actions"><button class="btn primary">상세보기</button><button class="btn secondary">신청취소</button></td>
+          </tr>
+          <tr>
+            <td>10102</td>
+            <td>김학생</td>
+            <td>AI 진로 특강</td>
+            <td><span class="badge wait">대기</span></td>
+            <td>별관 컴퓨터실</td>
+            <td class="actions"><button class="btn primary">상세보기</button><button class="btn secondary">신청취소</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="mobile-cards" aria-label="모바일 행사 신청 내역">
+      <article class="event-card">
+        <h3>진로 체험 프로그램</h3>
+        <p><strong>학생:</strong> 10101 홍길동</p>
+        <p><strong>상태:</strong> <span class="badge done">신청완료</span></p>
+        <p><strong>집합장소:</strong> 본관 1층 로비</p>
+        <div class="actions"><button class="btn primary">상세보기</button><button class="btn secondary">신청취소</button></div>
+      </article>
+      <article class="event-card">
+        <h3>AI 진로 특강</h3>
+        <p><strong>학생:</strong> 10102 김학생</p>
+        <p><strong>상태:</strong> <span class="badge wait">대기</span></p>
+        <p><strong>집합장소:</strong> 별관 컴퓨터실</p>
+        <div class="actions"><button class="btn primary">상세보기</button><button class="btn secondary">신청취소</button></div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.tabs button');
+    const title = document.querySelector('.page-title h2');
+    const desc = document.querySelector('.page-title p');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        title.textContent = `현재 화면: ${tab.textContent}`;
+        desc.textContent = `${tab.textContent} 화면으로 이동했습니다.`;
+      });
+    });
+
+    document.querySelector('.logout').addEventListener('click', e => {
+      e.preventDefault();
+      if (confirm('로그아웃 하시겠습니까?')) {
+        alert('안전하게 로그아웃 되었습니다.');
+      }
+    });
+  </script>
+</body>
+</html>

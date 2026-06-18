@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 의도적으로 viewport를 넣지 않음: 휴대폰에서 화면이 작고 불편하게 보임 -->
+  <title>학교 행사 신청 시스템 - 개선 전</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #eeeeee;
+      color: #444;
+      font-size: 12px;
+    }
+    .page {
+      width: 1180px;
+      margin: 0 auto;
+      background: white;
+      min-height: 100vh;
+    }
+    header {
+      background: #555;
+      color: #ddd;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: normal;
+    }
+    header .help {
+      font-size: 10px;
+      color: #bbb;
+    }
+    .layout {
+      display: flex;
+    }
+    aside {
+      width: 145px;
+      background: #f4f4f4;
+      border-right: 1px solid #ddd;
+      min-height: 760px;
+      padding: 10px 6px;
+    }
+    aside button {
+      display: block;
+      width: 100%;
+      padding: 6px 4px;
+      margin-bottom: 5px;
+      border: 1px solid #ccc;
+      background: #e9e9e9;
+      color: #555;
+      font-size: 11px;
+      text-align: left;
+      cursor: pointer;
+    }
+    aside button.active {
+      background: #e2e2e2;
+      color: #555;
+      border-color: #cfcfcf;
+    }
+    main {
+      width: 1035px;
+      padding: 14px;
+    }
+    .small-guide {
+      color: #777;
+      font-size: 11px;
+      margin-top: -6px;
+    }
+    .status-text {
+      color: #555;
+      font-size: 11px;
+    }
+    .table-wrap {
+      width: 1000px;
+      overflow: visible;
+      border: 1px solid #ccc;
+      background: #fff;
+    }
+    table {
+      width: 1320px;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 11px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 5px 4px;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    th {
+      background: #f2f2f2;
+      color: #555;
+      font-weight: normal;
+    }
+    .state {
+      color: #666;
+      font-weight: normal;
+    }
+    .state.wait {
+      color: #777;
+    }
+    .tiny-btn {
+      font-size: 10px;
+      padding: 1px 3px;
+      margin: 0;
+      border: 1px solid #aaa;
+      background: #eee;
+      color: #444;
+      cursor: pointer;
+    }
+    .danger {
+      background: #eee;
+      color: #555;
+    }
+    footer {
+      margin-top: 70px;
+      padding: 10px;
+      font-size: 10px;
+      color: #888;
+      border-top: 1px solid #ddd;
+    }
+    footer a {
+      color: #777;
+      text-decoration: none;
+      font-size: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>학교 행사 신청 시스템</h1>
+      <span class="help">문의 000-0000</span>
+    </header>
+    <div class="layout">
+      <aside>
+        <button>공지</button>
+        <button>행사 목록</button>
+        <button class="active">신청 내역</button>
+        <button>만족도 조사</button>
+        <button>자료실</button>
+      </aside>
+      <main>
+        <h2>행사 신청 관리</h2>
+        <p class="small-guide">※ 신청 여부는 아래 표에서 확인하세요. 휴대폰에서는 작게 보일 수 있습니다.</p>
+        <p class="status-text">상태: 신청완료는 회색 글씨, 대기는 연한 회색 글씨로 표시됩니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:70px;">학번</th>
+                <th style="width:70px;">이름</th>
+                <th style="width:170px;">행사명</th>
+                <th style="width:150px;">신청일</th>
+                <th style="width:110px;">신청상태</th>
+                <th style="width:140px;">집합장소</th>
+                <th style="width:140px;">준비물</th>
+                <th style="width:160px;">담당교사</th>
+                <th style="width:120px;">비고</th>
+                <th style="width:150px;">관리</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>10101</td>
+                <td>홍길동</td>
+                <td>진로 체험 프로그램</td>
+                <td>2026-06-18 08:20</td>
+                <td><span class="state">신청완료</span></td>
+                <td>본관 1층 로비</td>
+                <td>필기도구, 학생증</td>
+                <td>응프화 담당교사</td>
+                <td>시간 엄수</td>
+                <td><button class="tiny-btn">상세</button><button class="tiny-btn danger">취소</button></td>
+              </tr>
+              <tr>
+                <td>10102</td>
+                <td>김학생</td>
+                <td>AI 진로 특강</td>
+                <td>2026-06-18 08:22</td>
+                <td><span class="state wait">대기</span></td>
+                <td>별관 컴퓨터실</td>
+                <td>개인 노트북 선택</td>
+                <td>진로부 담당교사</td>
+                <td>추후 안내</td>
+                <td><button class="tiny-btn">상세</button><button class="tiny-btn danger">취소</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <footer>
+          학교 행사 신청 시스템 | 개인정보 처리방침 | <a href="#">로그아웃</a>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script>
+    const menuButtons = document.querySelectorAll('aside button');
+    const title = document.querySelector('main h2');
+
+    menuButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        menuButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        // 제목 변화가 약해서 사용자가 화면이 바뀐 느낌을 받기 어려움
+        title.textContent = '행사 신청 관리';
+      });
+    });
+
+    document.querySelectorAll('.tiny-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        alert('처리되었습니다.');
+      });
+    });
+  </script>
+</body>
+</html>
